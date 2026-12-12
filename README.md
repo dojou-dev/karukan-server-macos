@@ -5,9 +5,9 @@ Apple Silicon Mac 向けの [Karukan](https://github.com/togatoga/karukan) 変�
 ## インストールと確認
 
 ```sh
-brew install topazape/tap/karukan-server-macos
+brew install dojou-dev/tap/karukan-server-macos
 karukan-imserver --version
-brew test topazape/tap/karukan-server-macos
+brew test dojou-dev/tap/karukan-server-macos
 ```
 
 `brew test` は一時ホームにテスト用のユーザー辞書を作り、入力、漢字候補の表示、選択、確定まで確認します。実行ファイルの場所は `command -v karukan-imserver` で確認できます。検証環境は Apple Silicon の macOS 26 です。
@@ -43,7 +43,7 @@ karukan-imserver --prefetch-models
 
 GitHub Actions が毎日 upstream の `main` を確認し、完全 SHA に固定して Cargo.lock から `karukan-imserver` をビルドします。別の macOS ランナーでアーカイブのチェックサム、バイナリのアーキテクチャ、署名、リンク先、バージョン、JSON-RPC による辞書変換を検証し、成功した SHA を Release に公開します。手動実行では `publish` を選択すると公開できます。同じ SHA は重複配布しません。
 
-Release の `build-info.txt` に upstream の SHA とバージョン、ビルド環境を記録します。アーカイブにはバイナリ、ライセンス表記、ビルド情報、変換テストが入っています。ダウンロード後は `shasum -a 256 -c SHA256SUMS` で照合できます。tap は公開済み Release を定期確認し、Homebrew でのインストールと変換テストに成功した Formula を反映します。[Homebrew tap](https://github.com/topazape/homebrew-tap)
+Release の `build-info.txt` に upstream の SHA とバージョン、ビルド環境を記録します。アーカイブにはバイナリ、ライセンス表記、ビルド情報、変換テストが入っています。ダウンロード後は `shasum -a 256 -c SHA256SUMS` で照合できます。tap は公開済み Release を定期確認し、Homebrew でのインストールと変換テストに成功した Formula を反映します。[Homebrew tap](https://github.com/dojou-dev/homebrew-tap)
 
 手元でビルドするには Rust、Xcode Command Line Tools、CMake、Python 3.11 以降、認証済みの GitHub CLI を用意します。次は upstream のクリーンなチェックアウトを使う例です。
 
